@@ -5,79 +5,95 @@ next: false
 ---
 
 # Particles
+Particles can be used to add detail to maps, such as flowing sewer pipes, or smoke. The `Particles` field is an array containing objects, each defining one particle spawner. Maps can spawn up to 32767 particles at once.
+**Inherit** `<string>`<br />
+Copy fields from another particle spawner Name. Setting any additional fields overrides the inherited values for this particle spawner. Optional.
+
+**Name** `<string>`<br />
+Name of particle spawner. Used when copying values using `Inherit`. Optional.
+
+**Type** `<string>`<br />
+How the spawned particles should behave. Values include:
+
+* `"physical"`: Ricochet, strong friction, gravity
+* `"skid"`: Ricochet, low friction, no gravity
+* `"smoke"`: Ricochet, medium friction, no gravity, velocity reduces over time
+* `"soltrium"`: Phases through walls, no gravity; likely used when a voxel with the `explosive` attribute explodes
+
 ::: info
 The `smoke` particle type has a hardcoded color and size.
 :::
-Particles can be used to add detail to maps, such as flowing sewer pipes, or smoke.
+
+**Amount** `<integer>`<br />
+Amount of particles to spawn on an interval.
+
+**Interval** `<integer>`<br />
+Frequency of particle spawns in milliseconds.
+
+**Positions** `<array>`<br />
+Array of float [`<position>`](types/position.md)s for instances of this particle spawner.
+
+**Block** `<array>`<br />
+Array of integer [`<position>`](types/position.md)s specifying a map-spawned block that must never be broken for the instance at the equivalent array index in `Positions` to spawn. Optional.
+
+**OffsetType** `<string>`<br />
+Spawn particles in randomly inside of a shape around each Position. Optional. Values include:
+
+* `"none"`
+* `"box"`
+* `"sphere"`
+
+**Offset** `<array>`<br />
+Array of three floats defining how big the offset shape is on each axis.
+
+**Clumped** `<boolean>`<br />
+If true, on every spawn, all particles are spawned in one random spot in the offset shape, rather all particles spawning in their own random spots in the offset shape. Each particle still has random velocity. Optional.
+
+**Velocity** `<array>`<br />
+Array of three floats defining base velocity on each axis. Velocity is VERY strong, < 0.1 is often enough.
+
+**Deviation** `<array>`<br />
+Each particle's base velocity + (random value between -Deviation and Deviation)
+
+**Colour** [`<rgba>`](types/rgba.md)<br />
+RGB colour of the particle, with A representing bloom strength.
+
+**Lifetime** `<object>`<br />
+Object containing the `Min`imum and `Max`imum lifetime of any particle spawn in milliseconds. Lifetime is evenly spread out to every particle in each spawn. Applies to `physical` and `skid` types only.
+
+**Decay** `<object>`<br />
+Object containing the `Min`imum and `Max`imum decay factor for the scale of any particle spawn in float percent per frame. Decay is evenly spread out to every particle in each spawn. Applies to `soltrium` type only.
+
+**Scale** `<float>`<br />
+The scale of all particles from this particle spawner in voxels.
+
+## Example
+
 ```json
-"Particles": [
-    {
-		// Inherit: Copy fields from another named particle. Setting fields here overrides the inherited values.
-		"Inherit": "Other example particle",
-        // Optional, to identify a particle if you want to duplicate it around
-        "Name": "Example particle",
-        // Physical - Ricochet, strong friction, gravity
-        // Skid - Ricochet, low friction, no gravity
-        // Smoke - Ricochet, medium friction, no gravity, velocity reduces over time
-        // Soltrium - Phases through walls, no gravity; likely used when a voxel with the `explosive` attribute explodes
-        "Type": "physical",
+{
+    "Name": "Example particle",
+    "Type": "physical",
 
-        // Spawn 2 particles every 500ms
-        "Amount": 2,
-        "Interval": 500,
+    "Amount": 2,
+    "Interval": 50,
 
-        // Particles are spawned at each of these positions
-        "Positions": [
-             [ 1.0, 2.0, 3.0],   
-        ],
+    "Positions": [
+        [ 10.0, 10.0, 10.0 ],   
+    ],
 
-        // Optional, The position in the array above will be removed when the respective block below is destroyed
-        "Block": [
-            [ 1, 2, 3],
-        ],
+    "OffsetType": "none",
+    "Offset": [ 0.0, 0.0, 0.0 ],
+    "Clumped": false,
 
-        // Optional, Spawn particles randomly around each Position
-        // e.g. in a 0.4 block radius around each Position in the X and Y axis
-        // None - No spread
-        // Sphere - Spherical spread
-        // Box - Box spread
-        "OffsetType": "none",
-        "Offset": [ 0.0, 0.0, 0.0],
+    "Velocity": [ 0, 0.005, 0.01 ],
+    "Deviation": [ 0.005, 0.002, 0.001 ],
 
-        // Optional, Spawn N particles in one random spot, rather than N particles each in random spots. Each particle still
-        //  has random velocity
-        "Clumped": false,
+    "Lifetime": {
+        "Min": 500,
+        "Max": 1000
+    },
 
-        // Each particle's velocity = Velocity + (random value between -Deviation and Deviation)
-        // i.e. X velocity is a random value between -0.005 and 0.005
-        // i.e. Y velocity is a random value between 0 and 0.01
-        // i.e. Z velocity is a random value between 0.005 and 0.015
-        // Velocity is VERY strong, < 0.1 is often enough
-        "Velocity": [0, 0.005, 0.01],
-        "Deviation": [0.005, 0.005, 0.005],
-
-        // RGBA colour of the particle (A represents bloom strength)
-        "Colour": [200, 200, 200, 0],
-
-        // [Physical | Skid] Minimum and max lifetime of this particle in milliseconds
-        // When N particles are spawned, their lifetimes are evenly spread out across this range,
-        // i.e. if 3 particles are spawned, the 1st will last 500ms, the 2nd will last 750ms and the 3rd will last 1000ms
-        "Lifetime": {
-            "Min": 500,
-            "Max": 1000
-        },
-
-        // [Soltrium] Minimum and maximum multiplier for every frame the particle's scale is multiplied by
-        // When N particles are spawned, their decay values are evenly spread out across this range,
-        // i.e. if 3 particles are spawned, the 1st will lose 7% scale each frame, the 2nd will lose 6% scale each frame and
-        //  the 3rd will lose 5% scale each frame
-        "Decay": {
-            "Min": 0.93,
-            "Max": 0.95
-        },
-
-        // The scale (size) of the particle in voxels(?)
-        "Scale": 0.1
-    }, // Add more particle spawners... 
-],
+    "Colour": [ 255, 100, 0, 255 ],
+    "Scale": 0.1
+}
 ```
