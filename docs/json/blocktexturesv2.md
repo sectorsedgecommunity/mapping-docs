@@ -39,7 +39,7 @@ Controls the width, height and depth of the texture.
 Space-seperated list of special effects. Values include:
 
 * `"conductor"`: Immediately destroys any connected voxels of the same index.
-* `"explosive"`: Block explodes if damaged; uses ExplosionRadius as the radius. Can be detonated by any connected index with the `conductor` attribute.
+* `"explosive"`: Block explodes if damaged; uses `ExplosionRadius` as the radius. Can be detonated by any connected index with the `conductor` attribute.
 * `"floating"`: allows index and anything attached to float.
 * `"ice"`: adds a distortion effect when looking through index.
 * `"invincible"`: makes index impossible to break.
