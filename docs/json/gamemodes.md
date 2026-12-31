@@ -55,9 +55,6 @@ Salvage was a gamemode in which 2 teams fight over harvesting meteors that fall 
 - An index with the `meteordepleted` block attribute. This block attribute no longer exists.
 
 ## Static
-::: warning
-As of 2.4.6b, Static no longer has a hardcoded map size. However, `TeamSpawns` isn't properly checked, meaning previously incompatible maps can be selected for Static. When an incompatible map with Static loads on a server, the server will crash. (needs testing)
-:::
 Static has 2 teams duel in a small arena with randomized loadouts. First team to 5 round wins, wins the match. Destruction and player structures are retained after a round.
 - 2 valid `TeamSpawns` with the `sta` GameMode field
 

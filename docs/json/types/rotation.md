@@ -5,7 +5,7 @@ next: false
 ---
 
 # Rotation
-In [Sector's Edge](https://store.steampowered.com/app/1024890/Sectors_Edge/), rotation is always in Radians. 
+In [Sector's Edge](https://store.steampowered.com/app/1024890/Sectors_Edge/), rotation an array of two floats. Rotation is always in Radians.
 
 ## Format
-It is formatted: `[<float>, <float>]`
+It is formatted: `[YAW, PITCH]`.

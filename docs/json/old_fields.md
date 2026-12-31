@@ -11,6 +11,7 @@ This page lists all fields that no longer work or have been removed.
 - `Ambience` Probably old field for AmbienceSound
 - `BlockLights` Old field for `light-on-brightness` or `light-fade-brightness` block attributes
 - `BlockTexturesV2.Strength`
+- `BlockTexturesV2.Attributes.meteordepleted` Previously used in Salvage for the falling meteors
 - `Cameras`
 - `ExplosiveNeighbourIndex` The `conductor` block attribute is a suitable replacement.
 - `FogType` "clear" and "fog" are valid

@@ -5,77 +5,85 @@ next: false
 ---
 
 # BlockTexturesV2
-BlockTexturesV2 lists all block types, aka indexes, in the map and their configuration. Sector's Edge and MagicaVoxel can handle up to 255 indexes. There cannot be two or more indexes with duplicate configuration.
-::: tip WORKAROUND
-It is possible to have two or more indexes with the same look in-game. See [the guide on how](/guides/identical_indexes.md).
-:::
-::: info
-If a block light is given the Ion effect, it will no longer produce light.
-:::
-```json
-"BlockTexturesV2": [
-    { // An index
-        // Note: Optional, used to describe an index
-        // Name: Optional if HSL/HSLA/RGB/RGBA is set, name of texture; list of textures is below. Not setting a Name is fine
-            // when a color field is set.
-        // Index: Determines which index in MagicaVoxel corresponds to this texture.
-        // Offset: Per-axis offset for the texture. Used to align things like crate textures and Railway train textures.
+BlockTexturesV2 is an array containing objects, each defining one index, aka block type, and its configuration. Sector's Edge and MagicaVoxel can handle up to 255 indexes. There cannot be two or more indexes with duplicate configuration.
 
-        // HSL/RGB/RGBA: Optional if Name is set, used to color a texture. Soltrium HSL: [ 0.5444, 1, 0.48 ]. Recommended to
-            // use RGB for flat textures and RGBA for glass.
+## Fields
+**Note** `<string>`<br />
+Optional, not an actual field, but is used in official maps to describe an index to the mapper. Optional.
 
-		// Size: Controls the width, height and depth of the texture. Integer.
+**Name** `<string>`<br />
+Name of texture to use. Optional if any HSL/HSLA/RGB/RGBA value is set.
 
-        // Attributes: explosive, light-fade-brightness, light-on-brightness, floating, invincible, transparent, ice
-        //
-        // explosive: Block explodes if damaged; uses ExplosionRadius as the radius. Can be detonated by blocks with the conductor attribute.
-        // light-fade: Fades the light instead of immediately removing light.
-        // light-on-brightness: brightness is the brightness of the light. <1.0 is recommended.
-        // floating: allows index and anything attached to float.
-        // invincible: makes index impossible to break.
-        // transparent: makes index transparent. use RGBA to control how translucent it is.
-        // ice: adds a distortion effect when looking through index.
-        // meteor: unused, was previously used in Salvage for the falling meteors.
-		// meteordepleted: removed, was previously used in Salvage for the falling meteors.
+**Index** `<integer>`<br />
+Determines which index in MagicaVoxel corresponds to this texture.
 
-        // ExplosionRadius: The radius of the explosion, in blocks. This is only used when the `explosive` attribute is set.
-        // Bloom: 0.0-1.0.
-        // Health: Block health; integer 0-255.
-        // Armour: Subtracts received damage by this amount.
-        // Damage: Amount of damage given to any player standing on the index. 1 is always used in official maps.
-            // Non-negative integer.
-        // TopDirection: Rotation of the texture on the top/bottom faces of the index. Used for the Railway trains. Defaults to "up".
-        // SideDirection: Same thing as TopDirection, but for the sides of the block. Defaults to "up".
-        "Note": "Example texture",
-        "Name": "concrete",
-		"Index": 1,
-        "Offset": [ 0, 0, 0 ],
-        "HSL": [ 0.0, 0.0, 0.0 ],
-		"Size": 4,
-		"Attributes": "",
-		"ExplosionRadius": 0,
-        "Bloom": 1.0,
-        "Health": 8,
-        "Armour": 0.3,
-        "Damage": 1,
-        "TopDirection": "up",
-        "SideDirection": "up",
-    },
-    // Add more indexes...
-],
-```
-`SideDirection` sets the top of the texture to the given direction. This means the bottom of the texture is on the opposite side that you set.
+**Offset** `<vector3>`<br />
+Per-axis offset for the texture. Used to align things like crate and train textures.
+
+**HSL** [`<hsl>`](types/hsl.md)<br />
+Hue/saturation/lightness shift. Soltrium HSL: [ 0.5444, 1, 0.48 ].
+
+**HSLA** [`<hsla>`](types/hsla.md)<br />
+Hue/saturation/lightness shift, and alpha.
+
+**RGB** [`<rgb>`](types/rgb.md)<br />
+RGB value. Recommended for use with flat color indices.
+
+**RGBA** [`<rgba>`](types/rgba.md)<br />
+RGBA value. Recommended for use with transparent indices.
+
+**Size** `<integer>`<br />
+Controls the width, height and depth of the texture.
+
+**Attributes** `<string>`<br />
+Space-seperated list of special effects. Values include:
+
+* `"conductor"`: Immediately destroys any connected voxels of the same index.
+* `"explosive"`: Block explodes if damaged; uses ExplosionRadius as the radius. Can be detonated by any connected index with the `conductor` attribute.
+* `"floating"`: allows index and anything attached to float.
+* `"ice"`: adds a distortion effect when looking through index.
+* `"invincible"`: makes index impossible to break.
+* `"light-fade"`: Fades the light instead of immediately removing light.
+* `"light-on-<int>"`: `brightness` is the brightness of the light. <1.0 is recommended.
+* !`"meteor"`: unusable, was previously used in Salvage for the falling meteors.
+* `"transparent"`: makes index transparent. must use a color field to control color.
+
+**ExplosionRadius** `<integer>`<br />
+The radius of the explosion, in blocks. This is only used when the `explosive` attribute is set.
+
+**Bloom** `<float>`<br />
+How emissive the index is. 0.0-1.0.
+
+**Health** `<integer>`<br />
+How healthy the block is. 0-255.
+
+**Armour** `<integer>`<br />
+Subtracts received damage by this amount. A value for 4 is used for metal girders in most official maps. Negative values can be used to reveal non-standard digger outline colors.
+
+**Damage** `<integer>`<br />
+Amount of damage given to any player standing on the index. 1 is always used in official maps. Value must be positive.
+
+**TopDirection** `<string>`<br />
+Rotation of the texture on the top/bottom faces of the index. Used for the Railway trains. Defaults to "up". Values include:
+
 | Direction    | Angle |
 |:------------:|:-----:|
 | up (default) | 0°    |
 | right        | 90°   |
 | down         | 180°  |
 | left         | 270°  |
+
 <div style="justify-content: center; display: flex; margin-top:10px; font-size: 13px; margin-bottom: 40px">
 <p align="center">
 <img src="/sidedirection_example.png" alt="SideDirection set to right (pictured on right)"/>
 <br/><i><code>signirridyne</code> texture with <code>SideDirection</code> set to <code>"right"</code> (on the right)</i>
 </p></div>
+
+**SideDirection** `<string>`<br />
+Rotation of the texture on the side faces of the index. Defaults to "up". Values are identical to `TopDirection`.
+
+## Textures list
+<img src="/textures.png" alt="Textures list"/>
 
 ## Examples
 Copy this into the `BlockTexturesV2` list.
@@ -112,7 +120,7 @@ Copy this into the `BlockTexturesV2` list.
 }
 ```
 
-### Railway/Reactor lasers
+### Railway/Subway/Reactor lasers
 ```json
 {
 	"Note": "Laser",
@@ -124,7 +132,7 @@ Copy this into the `BlockTexturesV2` list.
 ```
 
 ### Crude 17x4 "Soltricoz" sign
-Uses the `cratesoltec` texture. You may need to adjust the `Offset`.
+Uses the `cratesoltec` texture. You will likely need to adjust the `Offset`.
 ```json
 {
 	"Note": "Soltricoz sign",
@@ -153,6 +161,3 @@ The server sends multiple fields which were previously undocumented.
 	"Custom": false,
 }
 ```
-
-## Textures list
-<img src="/textures.png" alt="Textures list"/>

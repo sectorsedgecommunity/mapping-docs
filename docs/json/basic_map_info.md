@@ -15,4 +15,4 @@ Name of map. This is only displayed in the Singleplayer map selection and when m
 Description of map. This is only displayed in the Singleplayer map selection. `\n` can be used for new lines.
 
 **MapSize** `<array>`<br />
-Map dimensions must be divisible by 32. X and Z are limited to 2048, while Y is limited to 256. Linear map dimensions are often X=256 Z=768.
+Array of three integers, all divisible by 32. Sets the map dimensions. X and Z are limited to 2048, while Y is limited to 256. Linear map dimensions are often X=256 Z=768.

@@ -5,7 +5,7 @@ next: false
 ---
 
 # RGBA color
-An RGBA color is an array of four integers.
+An RGBA color is an array of four integers. Alpha is sometimes used for bloom.
 
 ## Format
-It is formatted: `[R, G, B, A]`. Range for each value is 0-255.
+It is formatted: `[RED, GREEN, BLUE, ALPHA]`. Range for each value is 0-255.

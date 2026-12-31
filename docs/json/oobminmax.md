@@ -12,5 +12,7 @@ OOBMin and OOBMax define where the safe, in-bounds region of the map is. Outside
 
 ## Fields
 **OOBMin** [`<position>`](types/position.md)<br />
+Minimum safe position within the map.
 
 **OOBMax** [`<position>`](types/position.md)
+Maximum safe position within the map.
