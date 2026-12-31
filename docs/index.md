@@ -6,10 +6,7 @@ editLink: false
 ---
 
 <div style="display: flex; margin-bottom: 2em; gap: 2em; flex-direction: column; align-items: center;">
-<picture>
-<source srcset="/se-docs-light.png" media="(prefers-color-scheme: dark)" />
-<img src="/se-docs-dark.png" alt="Theme-aware graphic" style="max-height: 5.125em;" />
-</picture>
+<img src="/se-docs-light.png" alt="Sector's Edge Mapmaking Documentation" style="max-height: 5.125em;" />
 <img src="/scaffolding.png" alt="A render of some scaffolding from Irridyne Laboratory, an official Sector's Edge map" style="max-height: 11.375em;"/>
 </div>
 
