@@ -8,7 +8,7 @@ next: false
 This page covers fields related to spawning.
 
 ## TeamSpawns
-`TeamSpawns` holds configs for how teams' regular spawns work. You must have configs for team 0 and team 1 even in FFA game modes.
+`TeamSpawns` is an array containing objects, each defining configs for how teams' regular spawns work. You must have configs for team 0 and team 1 even in FFA game modes.
 
 ### Fields
 **GameMode** `<string choices>`<br />
@@ -74,31 +74,31 @@ If true, always spawn a player under a block. Defaults to false.
 ```
 
 ## SpawnCamera
-Configuration regarding the spawn camera. Separate attributes for team 0 and team 1.
+Configuration regarding the spawn camera. Team 0 and team 1 are separate fields, with the team id appended to the end of the field name.
 
 ### Fields
 **Type** `<string>`<br />
-All values for this are unknown. `pan` seems to be valid.
+All values for this are unknown. Known values include:
 
+* `"pan"`
 
 **Yaw** `<float>`<br />
 Yaw rotation in radians.
 
-
 **Position** [`<position>`](types/position.md)<br />
-List of 3 integers. Default position of camera. Doesn't seem to work anymore.
+Integer position of default camera position. Doesn't seem to work anymore.
 
 ### Example
 ```json
 "SpawnCamera0": {
-		"Type": "pan",
-		"Yaw": 0,
-		"Position": [ 93, 128, 48 ] // BROKEN
+    "Type": "pan",
+    "Yaw": 0,
+    "Position": [ 93, 128, 48 ] // BROKEN
 },
 "SpawnCamera1": {
-	    "Type": "pan",
-	    "Yaw": 0,
-	    "Position": [ 208, 128, 60 ] // BROKEN
+    "Type": "pan",
+    "Yaw": 0,
+    "Position": [ 208, 128, 60 ] // BROKEN
 },
 ```
 
@@ -106,5 +106,7 @@ List of 3 integers. Default position of camera. Doesn't seem to work anymore.
 Maximum/Minimum Y level players can spawn at. Useful for maps like Railway or Corahk Canyon.
 
 **MinSpawnHeight** `<integer>`<br />
+Minimum spawn height.
 
-**MaxSpawnHeight** `<integer>`
+**MaxSpawnHeight** `<integer>`<br />
+Maximum spawn height. Must be larger than `MinSpawnHeigth`

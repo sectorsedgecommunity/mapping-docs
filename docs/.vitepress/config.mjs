@@ -68,7 +68,7 @@ export default defineConfig({
 						{ text: 'Particles', link: '/json/particles.md' },
 						{ text: 'Reverb', link: '/json/reverb.md' },
 						{ text: 'Removed fields', link: '/json/old_fields.md' },
-						{ text: 'Team spawns', link: '/json/player_spawns.md' }
+						{ text: 'Player spawns', link: '/json/player_spawns.md' }
 					]
 					},
 					{ text: 'Multiplayer support', link: '/multiplayer.md' },

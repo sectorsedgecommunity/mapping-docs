@@ -5,7 +5,7 @@ next: false
 ---
 
 # Reverb
-Configuration for audio reverb. You can find a list of reverb settings below. In-game you can also find a list of reverb settings, but you can test a select few sounds with a given reverb setting in the Reverb tab of the Singleplayer menu.
+Configuration for audio reverb. You can find a list of reverb settings below. In-game you can also find a list of reverb settings, but you can test a select few sounds with a given reverb setting in the Reverb tab of the Single player menu.
 
 ```json
 // MaxRoomSize: Useful for limiting reverb on maps like Laser Tag.
