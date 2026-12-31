@@ -56,7 +56,7 @@ If true, on every spawn, all particles are spawned in one random spot in the off
 Array of three floats defining base velocity on each axis. Velocity is VERY strong, < 0.1 is often enough.
 
 **Deviation** `<array>`<br />
-Each particle's base velocity + (random value between -Deviation and Deviation)
+Array of three floats defining the maximum variation of each particle's base velocity on each axis. Formula is: `<Velocity> + (random value between -Deviation and Deviation)`.
 
 **Colour** [`<rgba>`](types/rgba.md)<br />
 RGB colour of the particle, with A representing bloom strength.
@@ -73,30 +73,33 @@ The scale of all particles from this particle spawner in voxels.
 ## Example
 
 ```json
-{
-    "Name": "Example particle",
-    "Type": "physical",
+"Particles": [
+    {
+        "Name": "Example particle",
+        "Type": "physical",
 
-    "Amount": 2,
-    "Interval": 50,
+        "Amount": 2,
+        "Interval": 50,
 
-    "Positions": [
-        [ 10.0, 10.0, 10.0 ],   
-    ],
+        "Positions": [
+            [ 10.0, 10.0, 10.0 ],   
+        ],
 
-    "OffsetType": "none",
-    "Offset": [ 0.0, 0.0, 0.0 ],
-    "Clumped": false,
+        "OffsetType": "none",
+        "Offset": [ 0.0, 0.0, 0.0 ],
+        "Clumped": false,
 
-    "Velocity": [ 0, 0.005, 0.01 ],
-    "Deviation": [ 0.005, 0.002, 0.001 ],
+        "Velocity": [ 0, 0.005, 0.01 ],
+        "Deviation": [ 0.005, 0.002, 0.001 ],
 
-    "Lifetime": {
-        "Min": 500,
-        "Max": 1000
+        "Lifetime": {
+            "Min": 500,
+            "Max": 1000
+        },
+
+        "Colour": [ 255, 100, 0, 255 ],
+        "Scale": 0.1
     },
-
-    "Colour": [ 255, 100, 0, 255 ],
-    "Scale": 0.1
-}
+    // Add more particle spawners...
+]
 ```

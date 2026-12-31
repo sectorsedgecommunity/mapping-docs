@@ -5,7 +5,7 @@ next: false
 ---
 
 # FFAPlayerSpawns
-Individual [`<position>`](../types/position.md)s on a map where players can spawn in Gun Game and Head Hunter. A minimum of 12 positions is required.
+Individual [`<position>`](../types/position.md)s on a map where players first spawn in Gun Game and Head Hunter. A minimum of 12 positions is required.
 
 ## Example
 ```json
