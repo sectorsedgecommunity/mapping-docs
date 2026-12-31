@@ -5,7 +5,7 @@ next: false
 ---
 
 # Water
-Water can serve a visual and gameplay purpose.
+Water can serve a visual and gameplay purpose. Any depth of water can cancel all fall damage.
 
 ### Fields
 **WaterLevel** `<float>`<br />
