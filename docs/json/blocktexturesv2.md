@@ -39,14 +39,14 @@ Controls the width, height and depth of the texture.
 Space-seperated list of special effects. Values include:
 
 * `"conductor"`: Immediately destroys any connected voxels of the same index.
-* `"explosive"`: Block explodes if damaged; uses `ExplosionRadius` as the radius. Can be detonated by any connected index with the `conductor` attribute.
-* `"floating"`: allows index and anything attached to float.
-* `"ice"`: adds a distortion effect when looking through index.
-* `"invincible"`: makes index impossible to break.
-* `"light-fade"`: Fades the light instead of immediately removing light.
-* `"light-on-<int>"`: `brightness` is the brightness of the light. <1.0 is recommended.
-* !`"meteor"`: unusable, was previously used in Salvage for the falling meteors.
-* `"transparent"`: makes index transparent. must use a color field to control color.
+* `"explosive"`: Explodes when broken; uses `ExplosionRadius` as the radius. Can be detonated by any attached voxels with the `conductor` attribute.
+* `"floating"`: Allows this index and any connected voxels to float.
+* `"ice"`: Adds a distortion effect when looking through index.
+* `"invincible"`: Makes index impossible to break.
+* `"light-fade"`: Light source attached to the voxel that fades away when the voxel is broken rather than being immediately removed.
+* `"light-on-<brightness>"`: Regular light source attached to the voxel. `<brightness>` is a float defining the brightness of the light. <1.0 is recommended.
+* !`"meteor"`: Unusable, was previously used in Salvage for the falling meteors.
+* `"transparent"`: Makes index translucent. Must use a color field to control color.
 
 **ExplosionRadius** `<integer>`<br />
 The radius of the explosion, in blocks. This is only used when the `explosive` attribute is set.

@@ -5,7 +5,7 @@ next: false
 ---
 
 # InvincibleMin and Max
-Official maps use `"InvincibleMin": [-1, 0, -1]` to make the bottom layer of the map invincible.
+InvincibleMin and Max define a volume that cannot have its existing voxels damaged or new voxels built. Official maps use `"InvincibleMin": [-1, 0, -1]` to make the bottom layer of the map invincible.
 
 ## Fields
 **InvincibleMin** [`<position>`](types/position.md)<br />
