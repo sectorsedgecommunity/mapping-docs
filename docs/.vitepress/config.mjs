@@ -77,7 +77,7 @@ export default defineConfig({
 						{ text: 'Bare minimum map JSON', link: '/guides/bare_minimum.md' },
 						{ text: 'Getting Started', link: '/guides/getting_started.md' },
 						{ text: 'How to contribute', link: '/guides/how_to_contribute.md' },
-						{ text: 'How to create identical indexes', link: '/guides/identical_indexes.md' },
+						{ text: 'How to create identical indices', link: '/guides/identical_indexes.md' },
 						{ text: 'Map making PDF', link: '/guides/pdf.md' },
 						{ text: 'Worldpainter to MagicaVoxel', link: '/guides/worldpainter.md' }
 					]

@@ -5,11 +5,11 @@ next: false
 ---
 
 # BlockTexturesV2
-BlockTexturesV2 is an array containing objects, each defining one index, aka block type, and its configuration. Sector's Edge and MagicaVoxel can handle up to 255 indexes. There cannot be two or more indexes with duplicate configuration.
+BlockTexturesV2 is an array containing objects, each defining one index, aka block type, and its configuration. Sector's Edge and MagicaVoxel can handle up to 255 indices. There cannot be two or more indices with duplicate configuration.
 
 ## Fields
 **Note** `<string>`<br />
-Optional, not an actual field, but is used in official maps to describe an index to the mapper. Optional.
+Not an actual field, but is frequently used in newer official maps to describe an index to the mapper. Optional.
 
 **Name** `<string>`<br />
 Name of texture to use. Optional if any HSL/HSLA/RGB/RGBA value is set.
