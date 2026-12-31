@@ -8,4 +8,4 @@ next: false
 An HSL color is an array of three floats.
 
 ## Format
-It is formatted: `[HUE, SATURATION, LIGHTNESS, ALPHA]`.
+It is formatted: `[HUE, SATURATION, LIGHTNESS]`.
