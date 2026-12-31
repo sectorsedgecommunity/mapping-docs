@@ -8,4 +8,4 @@ next: false
 In [Sector's Edge](https://store.steampowered.com/app/1024890/Sectors_Edge/), rotation is always in Radians. 
 
 ## Format
-It is formatted: `[X, Y]`
+It is formatted: `[<float>, <float>]`

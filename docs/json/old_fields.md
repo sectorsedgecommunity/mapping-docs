@@ -36,10 +36,12 @@ This page lists all fields that no longer work or have been removed.
 - `RainSpawnRadius`
 - `RainStartActual`
 - `RenderDistanceRainMultiplier` Old field for `RainRenderDistance`
+- `SnowIndex` Index used for voxels placed by snowfall.
 - `Spawn.AllowWaterSpawn`
 - `Spawn.LandingPodSpawn`
 - `Spawn.LandingPodSpeed`
 - `Skybox."AR"` Skybox for arena; there were plans to make a new, higher detail skybox
+- `SkyboxType."custom"` Custom cubemap from 6 textures placed in `AppData\Roaming\vercidium\`
 - `SpawnCamera0.PanSpeed`
 - `SpawnCamera1.PanSpeed`
 - `VictoryCamera` Similar thing to `PodiumCamera`?

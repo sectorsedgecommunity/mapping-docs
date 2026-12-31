@@ -149,19 +149,14 @@ The server randomly picks between `RainStartMin` and `RainStartMax` for when to 
 ```
 
 ## Snow
-::: info
-`SnowIndex` most likely has been removed.
-:::
 Snow immediately begins falling from match start and can be stacked with rain.
 ```json
 // HasFallingSnow: Boolean, Controls whether the map has falling snow.
 // HasBlizzardSnow: Boolean, Blizzard snow has more intense, non-customizable wind applied. Overrides HasFallingSnow.
 // FallingSnowColour: RGBA color of snowflakes. A controls bloom. Default value is [255, 255, 255, 255]
-// SnowIndex: Index used for voxels placed by snowfall.
 "HasFallingSnow": true,
 "HasBlizzardSnow": false,
 "FallingSnowColour": [ 255, 255, 255, 255 ],
-"SnowIndex": 19,
 ```
 
 ## Sounds

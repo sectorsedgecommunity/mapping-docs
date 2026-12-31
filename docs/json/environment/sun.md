@@ -16,7 +16,7 @@ RGB color of the sunlight. Dark colors aren't ideal.
 
 
 **SunRotation** [`<rotation>`](../types/rotation.md)<br />
-List of two floats. Positions the sun in the sky in radians.
+Positions the sun in the sky.
 ::: warning
 Setting SunRotation values within 0.25 of a cardinal direction causes flickering or inaccurate shading on block faces.
 :::
