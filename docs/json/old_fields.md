@@ -12,7 +12,7 @@ This page lists all fields that no longer work or have been removed.
 - `BlockLights` Old field for `light-on-brightness` or `light-fade-brightness` block attributes
 - `BlockTexturesV2.Strength`
 - `Cameras`
-- `ExplosiveNeighbourIndex`
+- `ExplosiveNeighbourIndex` The `conductor` block attribute is a suitable replacement.
 - `FogType` "clear" and "fog" are valid
 - `HasExplosiveCanisters`
 - `HasGrass`

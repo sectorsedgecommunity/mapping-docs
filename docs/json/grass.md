@@ -5,9 +5,6 @@ next: false
 ---
 
 # Grass
-::: info
-Grass does not render on custom maps in multiplayer.
-:::
 Grass can be used to add extra detail to a map. To add grass to a map, add the `grass` Attribute to a BlockTexturesV2 index.
 
 ## Fields

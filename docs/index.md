@@ -1,25 +1,24 @@
 ---
-layout: home
 lastUpdated: false
-editLink: false
 prev: false
 next: false
-
-hero:
-  name: Sector's Edge
-  text: Mapmaking Documentation
-  tagline: Opening up map making to everybody.
-  image:
-    src: /scaffolding.png
-    alt: A render of some scaffolding from Irridyne Laboratory, the Sector's Edge map
-  actions:
-    - theme: brand
-      text: Go to documentation
-      link: /legacy_index.md
-    - theme: alt
-      text: Getting Started guide
-      link: /guides/getting_started.md
-    - theme: alt
-      text: Guides and resources
-      link: /resources.md
+editLink: false
 ---
+
+<div style="justify-content: center; display: flex; margin-bottom: 2em">
+<p align="center">
+<img src="/scaffolding.png" alt="A render of some scaffolding from Irridyne Laboratory, an official Sector's Edge map" style="max-height: 27em;"/>
+</p></div>
+
+This documentation aims to give up-to-date information about mapmaking in [Sector's Edge](https://store.steampowered.com/app/1024890/Sectors_Edge/). It currently covers the full map JSON schema, and includes some beginner and advanced guides for multiple parts of mapmaking.
+
+::: tip JSON schema
+[Click here to learn about the JSON file of a map, which holds all the configuration.](/json.md)
+:::
+::: tip Multiplayer support
+[Click here to learn about support for custom maps in multiplayer.](/multiplayer.md)
+:::
+
+::: tip Resources and guides
+[Click here for some useful map making resources.](/resources.md)
+:::

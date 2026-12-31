@@ -20,6 +20,7 @@ export default defineConfig({
 		sidebar: [
 			{
 				text: "Map Making",
+				link: '/index.md',
 				items: [
 					{ text: 'JSON file', link: '/json.md', collapsed: true, items: [
 						{ text: 'Basic map info', link: '/json/basic_map_info.md' },
@@ -89,7 +90,7 @@ export default defineConfig({
 			text: 'Edit this page on GitHub'
 		},
 		footer: {
-			message: 'Made with ❤ by the Sector\'s Edge community'
+			message: 'Made with ❤ by humans in the Sector\'s Edge community'
 		}
 	}
 })
