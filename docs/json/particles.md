@@ -6,6 +6,9 @@ next: false
 
 # Particles
 Particles can be used to add detail to maps, such as flowing sewer pipes, or smoke. The `Particles` field is an array containing objects, each defining one particle spawner. Maps can spawn up to 32767 particles at once.
+
+## Fields
+
 **Inherit** `<string>`<br />
 Copy fields from another particle spawner Name. Setting any additional fields overrides the inherited values for this particle spawner. Optional.
 
