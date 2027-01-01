@@ -33,6 +33,10 @@ Specifies shape and/or function of spawn. Values include:
 | `"line"`  | Uses `Min` and `Max` for end points, `Radius` for thickness.                                                                 |
 | `"point"` | Uses `Radius` and is centered around `Min`. If `Min` is missing, defaults `[ 0, 0, 0 ]`. Does not display spawn area effect. |
 
+::: info
+`free` and `point` types allows players to spawn out of bounds. To prevent spawning out of bounds, the `box` or `line` types must be used.
+:::
+
 **Team** `<integer>`<br />
 Determines which team this spawn is affecting. Values include `0` or `1`.
 
