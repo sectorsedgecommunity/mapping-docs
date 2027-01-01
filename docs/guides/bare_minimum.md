@@ -20,20 +20,20 @@ Basic map info example
 
 // TeamSpawns example
 "TeamSpawns": [
-	{
-		"GameMode": "all",
-		"Type": "box",
-		"Team": 0,
-		"Min": [ 0, 0, 0 ],
-		"Max": [ 1, 1, 1 ]
-	},
-	{
-		"GameMode": "all",
-		"Type": "box",
-		"Team": 1,
-		"Min": [ 0, 0, 0 ],
-		"Max": [ 1, 1, 1 ]
-	} 
+    {
+        "GameMode": "all",
+        "Type": "box",
+        "Team": 0,
+        "Min": [ 0, 0, 0 ],
+        "Max": [ 1, 1, 1 ]
+    },
+    {
+        "GameMode": "all",
+        "Type": "box",
+        "Team": 1,
+        "Min": [ 0, 0, 0 ],
+        "Max": [ 1, 1, 1 ]
+    } 
 ],
 
 // BlockTexturesV2 example
@@ -41,8 +41,8 @@ Basic map info example
     {
         "Note": "Example texture",
         "Name": "concrete",
-		"Index": 1
-	}
+        "Index": 1
+    }
 ],
 ```
 

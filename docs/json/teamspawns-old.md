@@ -34,7 +34,7 @@ You must have configs for team 0 and team 1 even in FFA game modes.
         "Radius": 0,
         "SearchTopDown": false,
         "Indoors": false
-	}
+    }
 ],
 ```
 | GameMode value | Game mode               |
@@ -52,14 +52,14 @@ You must have configs for team 0 and team 1 even in FFA game modes.
 // Yaw: A value of 3.145 (1π) is approximately 180 degrees.
 // Position: Doesn't seem to work anymore.
 "SpawnCamera0": {
-		"Type": "pan",
-		"Yaw": 0,
-		"Position": [ 93, 128, 48 ] // BROKEN
+        "Type": "pan",
+        "Yaw": 0,
+        "Position": [ 93, 128, 48 ] // BROKEN
 },
 "SpawnCamera1": {
-	    "Type": "pan",
-	    "Yaw": 0,
-	    "Position": [ 208, 128, 60 ] // BROKEN
+        "Type": "pan",
+        "Yaw": 0,
+        "Position": [ 208, 128, 60 ] // BROKEN
 },
 ```
 

@@ -54,4 +54,4 @@ I recently discovered that `WaterRiseSpeed` is allowed to be negative, and works
 ```
 Starts raining after 10:00-15:00. Water level descends at 0.05 blocks/sec (3 blocks/min), and stops at y=5.3. Usually for descending water height you'll want to limit it to within the playable area, because there isn't really any value in having inaccessible water.
 
-Guide created by RainlessSky 
+Guide created by RainlessSky

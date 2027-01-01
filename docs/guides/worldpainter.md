@@ -26,29 +26,29 @@ height.txt shader
 // 'xs height'
 
 // shader inputs
-// uniform vec3 	iVolumeSize;	// volume size [1-126]
-// uniform float	iColorIndex;	// current color index [1-255]
-// uniform vec3		iMirror;	// current mirror mode [0-1]
-// uniform vec3		iAxis;		// current axis mode [0-1]
+// uniform vec3     iVolumeSize;    // volume size [1-126]
+// uniform float    iColorIndex;    // current color index [1-255]
+// uniform vec3        iMirror;    // current mirror mode [0-1]
+// uniform vec3        iAxis;        // current axis mode [0-1]
 
-// uniform float	iFrame;		// current anim frame index
-// uniform float 	iNumFrames;	// total num of anim frames
+// uniform float    iFrame;        // current anim frame index
+// uniform float     iNumFrames;    // total num of anim frames
 
-// uniform float 	iIter;		// current iteration index
+// uniform float     iIter;        // current iteration index
 
-// uniform vec4		iRand;		// random number
-// uniform float	iArgs[8];	// user args
+// uniform vec4        iRand;        // random number
+// uniform float    iArgs[8];    // user args
 
 // built-in functions
-// float voxel( vec3 v );		// get voxel color index at position v
+// float voxel( vec3 v );        // get voxel color index at position v
 
 // generate new voxel color index at position v
 float map( vec3 v ) {
-	float height = 255.0 - voxel( vec3( v.xy, 0.0 ) ); //depends on palette
+    float height = 255.0 - voxel( vec3( v.xy, 0.0 ) ); //depends on palette
 
-	height = height * 0.5f - 1.0; // map to range [0 - 126]
+    height = height * 0.5f - 1.0; // map to range [0 - 126]
 
-	return ( v.z <= height ? iColorIndex : 0.0 );
+    return ( v.z <= height ? iColorIndex : 0.0 );
 }
 ```
 

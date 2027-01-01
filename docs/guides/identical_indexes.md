@@ -25,8 +25,8 @@ Normal crate
 {
     "Note": "Gray offset crate",
     "Name": "crategrey",
-	"Index": 1,
-	"Size": 4
+    "Index": 1,
+    "Size": 4
 },
 ```
 Identical crate
@@ -34,9 +34,9 @@ Identical crate
 {
     "Note": "Gray offset crate",
     "Name": "crategrey",
-	"Index": 2,
-	"Size": 4,
-	"Offset": [ 0, 4, 0 ]
+    "Index": 2,
+    "Size": 4,
+    "Offset": [ 0, 4, 0 ]
 },
 ```
 

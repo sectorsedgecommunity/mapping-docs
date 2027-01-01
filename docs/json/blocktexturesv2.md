@@ -21,7 +21,7 @@ Determines which index in MagicaVoxel corresponds to this texture.
 Per-axis offset for the texture. Used to align things like crate and train textures.
 
 **HSL** [`<hsl>`](types/hsl.md)<br />
-Hue/saturation/lightness shift. Soltrium HSL: [ 0.5444, 1, 0.48 ].
+Hue/saturation/lightness shift.
 
 **HSLA** [`<hsla>`](types/hsla.md)<br />
 Hue/saturation/lightness shift, and alpha.
@@ -62,6 +62,9 @@ Subtracts received damage by this amount. A value for 4 is used for metal girder
 
 **Damage** `<integer>`<br />
 Amount of damage given to any player standing on the index. 1 is always used in official maps. Value must be positive.
+
+**RushIndex** `<boolean>`<br />
+If true, this index is invincible and is used for Rush Objective platforms. In the Rush gamemode, this index near Rush Objectives can grow random support beams, overriding any map-placed index. There can only be one Rush Index per map.
 
 **TopDirection** `<string>`<br />
 Rotation of the texture on the top/bottom faces of the index. Used for the Railway trains. Defaults to "up". Values include:
@@ -123,11 +126,11 @@ Copy this into the `BlockTexturesV2` list.
 ### Railway/Subway/Reactor lasers
 ```json
 {
-	"Note": "Laser",
-	"Index": 1,
-	"HSL": [0.45, 0.4, 0.8],
-	"Bloom": 1,
-	"Damage": 1
+    "Note": "Laser",
+    "Index": 1,
+    "HSL": [0.45, 0.4, 0.8],
+    "Bloom": 1,
+    "Damage": 1
 }
 ```
 
@@ -135,15 +138,15 @@ Copy this into the `BlockTexturesV2` list.
 Uses the `cratesoltec` texture. You will likely need to adjust the `Offset`.
 ```json
 {
-	"Note": "Soltricoz sign",
-	"Index": 1,
-	"Name": "cratesoltec",
-	"Size": 47,
-	"Offset": [ 23, 12, 0 ],
-	"HSL": [ 0.45, 0.6, 0.4 ],
-	"Health": 50,
-	"Bloom": 0.2,
-	"Attributes": "light-on-0.0001 conductor"
+    "Note": "Soltricoz sign",
+    "Index": 1,
+    "Name": "cratesoltec",
+    "Size": 47,
+    "Offset": [ 23, 12, 0 ],
+    "HSL": [ 0.45, 0.6, 0.4 ],
+    "Health": 50,
+    "Bloom": 0.2,
+    "Attributes": "light-on-0.0001 conductor"
 }
 ```
 
@@ -158,6 +161,6 @@ The server sends multiple fields which were previously undocumented.
     "Default": false,
     "ReceivedFromServer": true,
     "LayerID": 255,
-	"Custom": false,
+    "Custom": false,
 }
 ```

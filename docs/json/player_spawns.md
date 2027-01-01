@@ -68,7 +68,7 @@ If true, always spawn a player under a block. Defaults to false.
         "Radius": 0,
         "SearchTopDown": false,
         "Indoors": false
-	}
+    }
 ],
 ```
 
