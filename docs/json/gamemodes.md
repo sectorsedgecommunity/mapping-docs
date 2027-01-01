@@ -27,6 +27,7 @@ Escort is reversed Capture the Flag. 2 teams attempt to deliver their own flags 
 - One valid `FlagSpawns` for both teams
 
 ## Free for all
+Players kill any other player until one player gets 30 kills or the timer runs out.
 - Always here
 
 ## Gun Game
@@ -60,5 +61,5 @@ Static has 2 teams duel in a small arena with randomized loadouts. First team to
 
 
 ## Team Deathmatch
-Team Deathmatch has 2 teams kill each other. That's it.
+Team Deathmatch has 2 teams kill each other until a team reaches 50 total kills or the timer runs out.
 - Always there for you
